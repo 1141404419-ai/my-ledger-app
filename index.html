@@ -772,7 +772,7 @@
     .bottom-nav {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       height: var(--nav-height);
       overflow: hidden;
       background: rgba(255, 254, 251, 0.94);
@@ -1527,6 +1527,39 @@
       min-height: 84px;
     }
 
+    .cycle-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .cycle-title {
+      min-width: 0;
+      font-size: clamp(12px, 3.5vw, 15px);
+      line-height: 1.35;
+    }
+
+    .cycle-sync-button {
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 14px;
+      color: #163d2f;
+      background: #eef7f1;
+      border: 0;
+      border-radius: 13px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 720;
+    }
+
+    .cycle-sync-button:hover {
+      background: #ffffff;
+    }
+
+    .cycle-summary {
+      margin-bottom: 0;
+    }
+
     @media (max-width: 430px) {
       .summary-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1617,6 +1650,7 @@
       </button>
     </header>
 
+
     <main>
       <section id="ledgerPage" class="page" aria-labelledby="ledgerHeading">
         <div class="month-bar">
@@ -1657,6 +1691,56 @@
         </div>
 
         <div id="recordsList" aria-live="polite"></div>
+      </section>
+
+      <section id="cyclePage" class="page" aria-labelledby="cycleHeading" hidden>
+        <div class="month-bar">
+          <div class="month-switcher">
+            <button class="month-button" type="button" data-cycle-action="previous" aria-label="上一个周期">
+              <span class="month-chevron" aria-hidden="true">‹</span>
+            </button>
+            <div id="cycleLabel" class="month-title cycle-title" aria-live="polite"></div>
+            <button class="month-button" type="button" data-cycle-action="next" aria-label="下一个周期">
+              <span class="month-chevron" aria-hidden="true">›</span>
+            </button>
+          </div>
+          <button id="cycleTodayButton" class="today-button" type="button" data-cycle-action="current" hidden>
+            回到本期
+          </button>
+        </div>
+
+        <div class="cycle-stack">
+          <section class="panel asset-total-panel" aria-label="本期日常">
+            <span id="cycleHeroLabel" class="asset-total-label">日常账户当前余额</span>
+            <strong id="cycleHeroAmount" class="asset-total-amount">¥0.00</strong>
+            <p id="cycleHeroNote" class="asset-total-note"></p>
+            <button id="syncCycleButton" class="cycle-sync-button" type="button">同步本期日常余额</button>
+          </section>
+
+          <section class="summary-grid cycle-summary" aria-label="本期收支汇总">
+            <article class="summary-card is-balance">
+              <span class="summary-label">期初可用</span>
+              <strong id="cycleOpeningSummary" class="summary-amount">未设置</strong>
+            </article>
+            <article class="summary-card is-income">
+              <span class="summary-label">本期收入</span>
+              <strong id="cycleIncomeSummary" class="summary-amount">¥0.00</strong>
+            </article>
+            <article class="summary-card is-expense">
+              <span class="summary-label">本期支出</span>
+              <strong id="cycleExpenseSummary" class="summary-amount">¥0.00</strong>
+            </article>
+          </section>
+
+          <div class="section-heading">
+            <div>
+              <h2 id="cycleHeading">周期账单</h2>
+              <p id="cycleRecordCount">本期还没有记录</p>
+            </div>
+          </div>
+
+          <div id="cycleRecordsList" aria-live="polite"></div>
+        </div>
       </section>
 
       <section id="assetsPage" class="page" aria-labelledby="assetsHeading" hidden>
@@ -1769,6 +1853,10 @@
         <button class="nav-button is-active" type="button" data-page="ledger" aria-current="page">
           <span class="nav-icon" aria-hidden="true">≡</span>
           <span>账单</span>
+        </button>
+        <button class="nav-button" type="button" data-page="cycle">
+          <span class="nav-icon" aria-hidden="true">⟳</span>
+          <span>周期</span>
         </button>
         <button class="nav-button" type="button" data-page="assets">
           <span class="nav-icon" aria-hidden="true">◈</span>
@@ -2045,6 +2133,33 @@
     </form>
   </dialog>
 
+  <dialog id="cycleDialog" class="sheet-dialog" aria-labelledby="cycleDialogTitle">
+    <form id="cycleForm" class="dialog-form" novalidate>
+      <div class="dialog-header">
+        <div>
+          <h2 id="cycleDialogTitle">同步本期日常余额</h2>
+          <p id="cycleDialogSubtitle">只影响日常账户</p>
+        </div>
+        <button id="cycleCloseButton" class="close-button" type="button" aria-label="关闭同步窗口">×</button>
+      </div>
+      <div class="dialog-scroll">
+        <div class="form-field">
+          <label class="field-label" for="cycleBalanceInput">
+            <span>本期日常可用金额</span>
+            <span id="cycleBalanceHint" class="field-hint"></span>
+          </label>
+          <input id="cycleBalanceInput" class="input-shell" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00">
+        </div>
+        <p class="form-hint-text">保存后，日常账户余额会同步为这个金额，并记为本期期初可用。历史账单全部保留；以前周期的结余不会计入本期。应急备用金、理财等其他账户不受影响。</p>
+        <p id="cycleError" class="form-error" role="alert"></p>
+        <div class="form-actions">
+          <button id="cycleCancelButton" class="secondary-button" type="button">取消</button>
+          <button class="primary-button" type="submit">同步余额</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
   <input id="importFileInput" class="sr-only" type="file" accept=".json,application/json">
 
   <script>
@@ -2061,6 +2176,7 @@
       const MAX_ACCOUNTS = 50;
       const MAX_TRANSFERS = 20000;
       const MAX_GOALS = 100;
+      const MAX_CYCLES = 1000;
       const DEFAULT_ACCOUNT_CREATED_AT = 1700000000000;
 
       const ACCOUNT_KINDS = {
@@ -2107,6 +2223,26 @@
         settingsStatus: document.getElementById("settingsStatus"),
         importFileInput: document.getElementById("importFileInput"),
         ledgerPage: document.getElementById("ledgerPage"),
+        cyclePage: document.getElementById("cyclePage"),
+        cycleLabel: document.getElementById("cycleLabel"),
+        cycleTodayButton: document.getElementById("cycleTodayButton"),
+        cycleHeroLabel: document.getElementById("cycleHeroLabel"),
+        cycleHeroAmount: document.getElementById("cycleHeroAmount"),
+        cycleHeroNote: document.getElementById("cycleHeroNote"),
+        syncCycleButton: document.getElementById("syncCycleButton"),
+        cycleOpeningSummary: document.getElementById("cycleOpeningSummary"),
+        cycleIncomeSummary: document.getElementById("cycleIncomeSummary"),
+        cycleExpenseSummary: document.getElementById("cycleExpenseSummary"),
+        cycleRecordCount: document.getElementById("cycleRecordCount"),
+        cycleRecordsList: document.getElementById("cycleRecordsList"),
+        cycleDialog: document.getElementById("cycleDialog"),
+        cycleForm: document.getElementById("cycleForm"),
+        cycleDialogSubtitle: document.getElementById("cycleDialogSubtitle"),
+        cycleBalanceHint: document.getElementById("cycleBalanceHint"),
+        cycleBalanceInput: document.getElementById("cycleBalanceInput"),
+        cycleError: document.getElementById("cycleError"),
+        cycleCloseButton: document.getElementById("cycleCloseButton"),
+        cycleCancelButton: document.getElementById("cycleCancelButton"),
         statsPage: document.getElementById("statsPage"),
         ledgerMonthLabel: document.getElementById("ledgerMonthLabel"),
         statsMonthLabel: document.getElementById("statsMonthLabel"),
@@ -2186,6 +2322,7 @@
       const state = {
         data: createDefaultData(),
         selectedMonth: getCurrentMonth(),
+        selectedCycle: getCurrentCycleKey(),
         activePage: "ledger",
         editingId: null,
         editingAccountId: null,
@@ -2210,7 +2347,8 @@
           },
           accounts: createDefaultAccounts(),
           transfers: [],
-          goals: []
+          goals: [],
+          cycles: []
         };
       }
 
@@ -2258,6 +2396,39 @@
 
       function formatShortMonth(month) {
         return `${Number(month.slice(5, 7))}月`;
+      }
+
+      function getCycleKeyForDate(dateString = getLocalDateString()) {
+        const [year, month, day] = dateString.split("-").map(Number);
+        const monthKey = `${year}-${pad2(month)}`;
+        return day >= 15 ? monthKey : shiftMonth(monthKey, -1);
+      }
+
+      function getCurrentCycleKey() {
+        return getCycleKeyForDate(getLocalDateString());
+      }
+
+      function getCycleRange(periodKey) {
+        return {
+          startDate: `${periodKey}-15`,
+          endDate: `${shiftMonth(periodKey, 1)}-14`
+        };
+      }
+
+      function formatCycleLabel(periodKey) {
+        const nextKey = shiftMonth(periodKey, 1);
+        const startYear = Number(periodKey.slice(0, 4));
+        const startMonth = Number(periodKey.slice(5, 7));
+        const endYear = Number(nextKey.slice(0, 4));
+        const endMonth = Number(nextKey.slice(5, 7));
+        const head = `${startYear}年${startMonth}月15日`;
+        const tail = startYear === endYear ? `${endMonth}月14日` : `${endYear}年${endMonth}月14日`;
+        return `${head} – ${tail}`;
+      }
+
+      function recordsForCycle(periodKey) {
+        const { startDate, endDate } = getCycleRange(periodKey);
+        return state.data.records.filter((record) => record.date >= startDate && record.date <= endDate);
       }
 
       function formatDateHeading(dateString) {
@@ -2610,13 +2781,62 @@
           });
         }
 
+        let cycles = [];
+        if (input.cycles !== undefined) {
+          if (!Array.isArray(input.cycles) || input.cycles.length > MAX_CYCLES) {
+            throw new Error("周期记录格式不正确");
+          }
+          const cycleIds = new Set();
+          const cycleKeys = new Set();
+          cycles = input.cycles.map((cycle, index) => {
+            if (!isPlainObject(cycle)) {
+              throw new Error(`第 ${index + 1} 个周期记录格式不正确`);
+            }
+            if (typeof cycle.id !== "string" || !cycle.id.trim() || cycle.id.length > 128) {
+              throw new Error(`第 ${index + 1} 个周期缺少有效 ID`);
+            }
+            const id = cycle.id.trim();
+            if (cycleIds.has(id)) {
+              throw new Error(`第 ${index + 1} 个周期 ID 重复`);
+            }
+            cycleIds.add(id);
+            if (typeof cycle.periodKey !== "string" || !/^\d{4}-(?:0[1-9]|1[0-2])$/.test(cycle.periodKey)) {
+              throw new Error(`第 ${index + 1} 个周期月份不正确`);
+            }
+            if (cycleKeys.has(cycle.periodKey)) {
+              throw new Error(`第 ${index + 1} 个周期月份重复`);
+            }
+            cycleKeys.add(cycle.periodKey);
+            if (
+              !Number.isSafeInteger(cycle.openingBalanceCents)
+              || Math.abs(cycle.openingBalanceCents) > MAX_AMOUNT_CENTS
+            ) {
+              throw new Error(`第 ${index + 1} 个周期期初金额不正确`);
+            }
+            if (
+              typeof cycle.createdAt !== "number"
+              || !Number.isFinite(cycle.createdAt)
+              || cycle.createdAt <= 0
+            ) {
+              throw new Error(`第 ${index + 1} 个周期创建时间不正确`);
+            }
+            return {
+              id,
+              periodKey: cycle.periodKey,
+              openingBalanceCents: cycle.openingBalanceCents,
+              createdAt: cycle.createdAt
+            };
+          });
+        }
+
         return {
           version: DATA_VERSION,
           records,
           categories,
           accounts,
           transfers,
-          goals
+          goals,
+          cycles
         };
       }
 
@@ -2699,7 +2919,8 @@
           categories: patch.categories || state.data.categories,
           accounts: patch.accounts || state.data.accounts,
           transfers: patch.transfers || state.data.transfers,
-          goals: patch.goals || state.data.goals
+          goals: patch.goals || state.data.goals,
+          cycles: patch.cycles || state.data.cycles
         };
       }
 
@@ -2871,31 +3092,25 @@
 
       function renderAll() {
         const currentMonth = getCurrentMonth();
+        const currentCycle = getCurrentCycleKey();
         dom.ledgerMonthLabel.textContent = formatMonthLabel(state.selectedMonth);
         dom.statsMonthLabel.textContent = formatMonthLabel(state.selectedMonth);
         dom.ledgerTodayButton.hidden = state.selectedMonth === currentMonth;
         dom.statsTodayButton.hidden = state.selectedMonth === currentMonth;
+        dom.cycleTodayButton.hidden = state.selectedCycle === currentCycle;
         dom.addButton.hidden = state.activePage === "assets";
         renderLedger();
+        renderCycle();
         renderAssets();
         renderStats();
         dom.settingsRecordCount.textContent = `本机已保存 ${state.data.records.length} 笔 · ${state.data.transfers.length} 笔流动`;
         updateStorageStatus();
       }
 
-      function renderLedger() {
-        const records = recordsForSelectedMonth();
-        const summary = calculateSummary(records);
-        dom.incomeSummary.textContent = formatCurrency(summary.incomeCents);
-        dom.expenseSummary.textContent = formatCurrency(summary.expenseCents);
-        dom.balanceSummary.textContent = formatCurrency(summary.balanceCents);
-        dom.ledgerRecordCount.textContent = records.length
-          ? `${state.selectedMonth.slice(5, 7)}月共 ${records.length} 笔记录`
-          : "本月还没有记录";
-
-        dom.recordsList.replaceChildren();
+      function renderGroupedRecordList(container, records, createEmpty) {
+        container.replaceChildren();
         if (records.length === 0) {
-          dom.recordsList.append(createEmptyState());
+          container.append(createEmpty());
           return;
         }
 
@@ -2936,8 +3151,62 @@
           for (const record of dayRecords) {
             group.append(createRecordRow(record));
           }
-          dom.recordsList.append(group);
+          container.append(group);
         }
+      }
+
+      function renderLedger() {
+        const records = recordsForSelectedMonth();
+        const summary = calculateSummary(records);
+        dom.incomeSummary.textContent = formatCurrency(summary.incomeCents);
+        dom.expenseSummary.textContent = formatCurrency(summary.expenseCents);
+        dom.balanceSummary.textContent = formatCurrency(summary.balanceCents);
+        dom.ledgerRecordCount.textContent = records.length
+          ? `${state.selectedMonth.slice(5, 7)}月共 ${records.length} 笔记录`
+          : "本月还没有记录";
+        renderGroupedRecordList(dom.recordsList, records, createEmptyState);
+      }
+
+      function createCycleEmpty() {
+        const empty = document.createElement("div");
+        empty.className = "mini-empty is-compact";
+        empty.textContent = "本期还没有账单记录，点右下角 + 记一笔";
+        return empty;
+      }
+
+      function renderCycle() {
+        const periodKey = state.selectedCycle;
+        const currentKey = getCurrentCycleKey();
+        const isCurrent = periodKey === currentKey;
+        const { startDate, endDate } = getCycleRange(periodKey);
+        const records = recordsForCycle(periodKey);
+        const summary = calculateSummary(records);
+        const dailyAccount = state.data.accounts.find((account) => account.kind === "daily");
+        const dailyBalance = dailyAccount ? getAccountBalance(state.data, dailyAccount.id) : 0;
+        const snapshot = state.data.cycles.find((cycle) => cycle.periodKey === periodKey);
+
+        dom.cycleLabel.textContent = formatCycleLabel(periodKey);
+        dom.cycleTodayButton.hidden = isCurrent;
+        dom.cycleOpeningSummary.textContent = snapshot
+          ? formatCurrency(snapshot.openingBalanceCents)
+          : "未设置";
+        dom.cycleIncomeSummary.textContent = formatCurrency(summary.incomeCents);
+        dom.cycleExpenseSummary.textContent = formatCurrency(summary.expenseCents);
+        if (isCurrent) {
+          dom.cycleHeroLabel.textContent = "日常账户当前余额";
+          dom.cycleHeroAmount.textContent = formatCurrency(dailyBalance);
+        } else {
+          dom.cycleHeroLabel.textContent = "本期净额";
+          dom.cycleHeroAmount.textContent = formatCurrency(summary.balanceCents);
+        }
+        const periodText = `${startDate.replace(/-/g, "/")} 至 ${endDate.replace(/-/g, "/")}`;
+        const openingText = snapshot ? `期初 ${formatCurrency(snapshot.openingBalanceCents)}` : "未设置期初";
+        dom.cycleHeroNote.textContent = `${periodText} · ${openingText} · 收入 ${formatCurrency(summary.incomeCents)} · 支出 ${formatCurrency(summary.expenseCents)}`;
+        dom.syncCycleButton.textContent = isCurrent ? "同步本期日常余额" : "回到本期并同步余额";
+        dom.cycleRecordCount.textContent = records.length
+          ? `本期共 ${records.length} 笔记录`
+          : "本期还没有记录";
+        renderGroupedRecordList(dom.cycleRecordsList, records, createCycleEmpty);
       }
 
       function createEmptyState() {
@@ -3139,11 +3408,12 @@
       }
 
       function switchPage(page) {
-        if (page !== "ledger" && page !== "stats" && page !== "assets") {
+        if (page !== "ledger" && page !== "cycle" && page !== "stats" && page !== "assets") {
           return;
         }
         state.activePage = page;
         dom.ledgerPage.hidden = page !== "ledger";
+        dom.cyclePage.hidden = page !== "cycle";
         dom.statsPage.hidden = page !== "stats";
         dom.assetsPage.hidden = page !== "assets";
         dom.addButton.hidden = page === "assets";
@@ -3194,7 +3464,8 @@
           || dom.settingsDialog.open
           || dom.accountDialog.open
           || dom.goalDialog.open
-          || dom.transferDialog.open;
+          || dom.transferDialog.open
+          || dom.cycleDialog.open;
         document.body.classList.toggle("modal-open", hasOpenDialog);
       }
 
@@ -3268,7 +3539,7 @@
         setEntryError("");
       }
 
-      function openNewEntry() {
+      function openNewEntry(preferredDate = null) {
         state.editingId = null;
         state.entryType = "expense";
         state.entryCategory = state.data.categories.expense[0] || "餐饮";
@@ -3278,7 +3549,9 @@
         dom.entrySaveButton.textContent = "保存";
         dom.entryDeleteButton.hidden = true;
         dom.amountInput.value = "";
-        dom.dateInput.value = getLocalDateString();
+        dom.dateInput.value = preferredDate && isValidDateString(preferredDate)
+          ? preferredDate
+          : getLocalDateString();
         dom.noteInput.value = "";
         setEntryError("");
         renderEntryTypeButtons();
@@ -3705,6 +3978,82 @@
         showToast("资金流动已删除");
       }
 
+      function openCycleDialog() {
+        const currentKey = getCurrentCycleKey();
+        const dailyAccount = state.data.accounts.find((account) => account.kind === "daily");
+        if (!dailyAccount) {
+          showToast("找不到日常账户，请先到资产页补建", { type: "error" });
+          return;
+        }
+        const dailyBalance = getAccountBalance(state.data, dailyAccount.id);
+        const snapshot = state.data.cycles.find((cycle) => cycle.periodKey === currentKey);
+        dom.cycleDialogSubtitle.textContent = `${formatCycleLabel(currentKey)} · 只同步日常账户`;
+        dom.cycleBalanceHint.textContent = snapshot
+          ? `当前余额 ${formatCurrency(dailyBalance)} · 本期期初 ${formatCurrency(snapshot.openingBalanceCents)}`
+          : `当前余额 ${formatCurrency(dailyBalance)}`;
+        dom.cycleBalanceInput.value = formatEditableAmount(dailyBalance);
+        setFormError(dom.cycleError, "");
+        showDialog(dom.cycleDialog);
+        window.setTimeout(() => {
+          dom.cycleBalanceInput.focus();
+          dom.cycleBalanceInput.select();
+        }, 80);
+      }
+
+      function saveCycle(event) {
+        event.preventDefault();
+        setFormError(dom.cycleError, "");
+        const openingCents = parseSignedAmountToCents(dom.cycleBalanceInput.value);
+        if (openingCents === null) {
+          setFormError(
+            dom.cycleError,
+            `请输入有效金额，最多两位小数，绝对值不超过 ${formatCurrency(MAX_AMOUNT_CENTS)}`
+          );
+          return;
+        }
+        const periodKey = getCurrentCycleKey();
+        const dailyAccount = state.data.accounts.find((account) => account.kind === "daily");
+        if (!dailyAccount) {
+          setFormError(dom.cycleError, "找不到日常账户");
+          return;
+        }
+        const currentBalance = getAccountBalance(state.data, dailyAccount.id);
+        const nextAdjustCents = dailyAccount.adjustCents + (openingCents - currentBalance);
+        if (
+          !Number.isSafeInteger(nextAdjustCents)
+          || Math.abs(nextAdjustCents) > MAX_AMOUNT_CENTS
+        ) {
+          setFormError(dom.cycleError, "同步后的余额记录超出可支持范围，请先检查账户金额");
+          return;
+        }
+        const accounts = state.data.accounts.map((account) => (
+          account.id === dailyAccount.id
+            ? { ...account, adjustCents: nextAdjustCents }
+            : account
+        ));
+        const existing = state.data.cycles.find((cycle) => cycle.periodKey === periodKey);
+        const cycle = {
+          id: existing ? existing.id : createId(),
+          periodKey,
+          openingBalanceCents: openingCents,
+          createdAt: existing ? existing.createdAt : Date.now()
+        };
+        const cycles = existing
+          ? state.data.cycles.map((entry) => (entry.id === existing.id ? cycle : entry))
+          : [...state.data.cycles, cycle];
+        try {
+          commitData(buildCandidateData({ accounts, cycles }));
+        } catch (error) {
+          setFormError(dom.cycleError, error.message);
+          return;
+        }
+        state.selectedCycle = periodKey;
+        closeDialog(dom.cycleDialog);
+        switchPage("cycle");
+        renderAll();
+        showToast("已同步本期日常余额");
+      }
+
       function saveEntry(event) {
         event.preventDefault();
         setEntryError("");
@@ -3715,6 +4064,7 @@
         }
 
         const record = result.record;
+        const fromCycle = state.activePage === "cycle";
         const records = state.data.records.filter((entry) => entry.id !== state.editingId);
         records.push(record);
         const candidate = buildCandidateData({ records });
@@ -3727,8 +4077,11 @@
         }
 
         state.selectedMonth = record.date.slice(0, 7);
+        if (fromCycle) {
+          state.selectedCycle = getCycleKeyForDate(record.date);
+        }
         closeDialog(dom.entryDialog);
-        switchPage("ledger");
+        switchPage(fromCycle ? "cycle" : "ledger");
         renderAll();
         showToast(state.editingId ? "账单已更新" : "这一笔已经记好了");
       }
@@ -3800,7 +4153,8 @@
           categories: state.data.categories,
           accounts: state.data.accounts,
           transfers: state.data.transfers,
-          goals: state.data.goals
+          goals: state.data.goals,
+          cycles: state.data.cycles
         };
         downloadFile(
           JSON.stringify(payload, null, 2),
@@ -3878,6 +4232,7 @@
 
         state.data = importedData;
         state.selectedMonth = getCurrentMonth();
+        state.selectedCycle = getCurrentCycleKey();
         renderAll();
         closeDialog(dom.settingsDialog);
         showToast(`已恢复 ${importedData.records.length} 笔账单`);
@@ -3894,6 +4249,7 @@
           return;
         }
         state.selectedMonth = getCurrentMonth();
+        state.selectedCycle = getCurrentCycleKey();
         renderAll();
         closeDialog(dom.settingsDialog);
         showToast("账本已清空");
@@ -3939,7 +4295,32 @@
           button.addEventListener("click", () => switchPage(button.dataset.page));
         });
 
-        dom.addButton.addEventListener("click", openNewEntry);
+        document.querySelectorAll("[data-cycle-action]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const action = button.dataset.cycleAction;
+            if (action === "previous") {
+              state.selectedCycle = shiftMonth(state.selectedCycle, -1);
+            } else if (action === "next") {
+              state.selectedCycle = shiftMonth(state.selectedCycle, 1);
+            } else if (action === "current") {
+              state.selectedCycle = getCurrentCycleKey();
+            }
+            renderAll();
+          });
+        });
+        dom.syncCycleButton.addEventListener("click", openCycleDialog);
+        dom.cycleForm.addEventListener("submit", saveCycle);
+        dom.cycleCloseButton.addEventListener("click", () => closeDialog(dom.cycleDialog));
+        dom.cycleCancelButton.addEventListener("click", () => closeDialog(dom.cycleDialog));
+        dom.addButton.addEventListener("click", () => {
+          if (state.activePage !== "cycle") {
+            openNewEntry();
+            return;
+          }
+          const { startDate, endDate } = getCycleRange(state.selectedCycle);
+          const today = getLocalDateString();
+          openNewEntry(today >= startDate && today <= endDate ? today : startDate);
+        });
         dom.settingsButton.addEventListener("click", openSettings);
         dom.entryCloseButton.addEventListener("click", () => closeDialog(dom.entryDialog));
         dom.entryCancelButton.addEventListener("click", () => closeDialog(dom.entryDialog));
@@ -3994,7 +4375,7 @@
         dom.transferCancelButton.addEventListener("click", () => closeDialog(dom.transferDialog));
         dom.transferDeleteButton.addEventListener("click", deleteTransfer);
 
-        dom.recordsList.addEventListener("click", (event) => {
+        const handleRecordListClick = (event) => {
           const actionButton = event.target.closest("[data-record-action]");
           if (!actionButton) {
             return;
@@ -4005,7 +4386,9 @@
           } else if (actionButton.dataset.recordAction === "delete") {
             deleteRecord(recordId);
           }
-        });
+        };
+        dom.recordsList.addEventListener("click", handleRecordListClick);
+        dom.cycleRecordsList.addEventListener("click", handleRecordListClick);
 
         dom.entryDeleteButton.addEventListener("click", () => {
           if (state.editingId) {
@@ -4045,7 +4428,7 @@
           }
         });
 
-        [dom.entryDialog, dom.settingsDialog, dom.accountDialog, dom.goalDialog, dom.transferDialog].forEach((dialog) => {
+        [dom.entryDialog, dom.settingsDialog, dom.accountDialog, dom.goalDialog, dom.transferDialog, dom.cycleDialog].forEach((dialog) => {
           dialog.addEventListener("click", (event) => {
             if (event.target === dialog) {
               closeDialog(dialog);
