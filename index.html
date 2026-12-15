@@ -772,7 +772,7 @@
     .bottom-nav {
       position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       height: var(--nav-height);
       overflow: hidden;
       background: rgba(255, 254, 251, 0.94);
@@ -1297,6 +1297,236 @@
       display: none;
     }
 
+    .assets-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .asset-total-panel {
+      color: #eef7f1;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(147, 204, 171, 0.35), transparent 55%),
+        #163d2f;
+      border: 0;
+    }
+
+    .asset-total-label {
+      display: block;
+      color: rgba(238, 247, 241, 0.72);
+      font-size: 12px;
+    }
+
+    .asset-total-amount {
+      display: block;
+      overflow: hidden;
+      margin: 6px 0 4px;
+      font-size: clamp(26px, 8vw, 34px);
+      font-weight: 760;
+      letter-spacing: -0.04em;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .asset-total-note {
+      margin: 0;
+      color: rgba(238, 247, 241, 0.62);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .mini-action {
+      flex: 0 0 auto;
+      min-height: 34px;
+      padding: 0 12px;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      border: 1px solid rgba(23, 107, 77, 0.14);
+      border-radius: 11px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .mini-action:hover {
+      background: #cfe5d8;
+    }
+
+    .asset-list {
+      display: grid;
+    }
+
+    .asset-row {
+      display: flex;
+      width: 100%;
+      min-height: 62px;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 2px;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+    }
+
+    .asset-row:last-child {
+      padding-bottom: 2px;
+      border-bottom: 0;
+    }
+
+    .asset-row:hover .asset-row-title {
+      color: var(--green);
+    }
+
+    .asset-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .asset-row-title {
+      display: block;
+      overflow: hidden;
+      font-size: 14px;
+      font-weight: 680;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .asset-row-note {
+      display: block;
+      margin-top: 3px;
+      color: var(--ink-soft);
+      font-size: 11px;
+    }
+
+    .asset-row-amount {
+      flex: 0 0 auto;
+      font-size: 14px;
+      font-weight: 720;
+      letter-spacing: -0.02em;
+    }
+
+    .asset-row-amount.is-negative {
+      color: var(--red);
+    }
+
+    .goal-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .goal-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .goal-main {
+      display: block;
+      width: 100%;
+      padding: 0;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .goal-head,
+    .goal-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .goal-head {
+      margin-bottom: 9px;
+    }
+
+    .goal-name {
+      overflow: hidden;
+      font-size: 14px;
+      font-weight: 700;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .goal-progress-text {
+      flex: 0 0 auto;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .goal-meta {
+      margin-top: 7px;
+      color: var(--ink-faint);
+      font-size: 10px;
+    }
+
+    .goal-main:hover .goal-name {
+      color: var(--green);
+    }
+
+    .transfer-row {
+      display: flex;
+      width: 100%;
+      min-height: 58px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 2px;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+    }
+
+    .transfer-row:last-child {
+      padding-bottom: 2px;
+      border-bottom: 0;
+    }
+
+    .transfer-copy {
+      min-width: 0;
+    }
+
+    .transfer-route {
+      display: block;
+      overflow: hidden;
+      font-size: 13px;
+      font-weight: 680;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .transfer-meta {
+      display: block;
+      overflow: hidden;
+      margin-top: 3px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .transfer-amount {
+      flex: 0 0 auto;
+      font-size: 14px;
+      font-weight: 720;
+    }
+
+    .form-hint-text {
+      margin: -12px 2px 16px;
+      color: var(--ink-faint);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .mini-empty.is-compact {
+      min-height: 84px;
+    }
+
     @media (max-width: 430px) {
       .summary-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1429,6 +1659,56 @@
         <div id="recordsList" aria-live="polite"></div>
       </section>
 
+      <section id="assetsPage" class="page" aria-labelledby="assetsHeading" hidden>
+        <div class="section-heading">
+          <div>
+            <h2 id="assetsHeading">资产</h2>
+            <p>把分散的钱放在一处看清</p>
+          </div>
+        </div>
+
+        <div class="assets-stack">
+          <section class="panel asset-total-panel" aria-label="总资产">
+            <span class="asset-total-label">总资产</span>
+            <strong id="totalAssets" class="asset-total-amount">¥0.00</strong>
+            <p class="asset-total-note">资金流动只改变各账户余额，不计入收支。日常账户按全部收支自动计算，可点账户调整当前余额。</p>
+          </section>
+
+          <section class="panel" aria-labelledby="accountsHeading">
+            <div class="panel-heading">
+              <div>
+                <h3 id="accountsHeading">资金账户</h3>
+                <p>钱分散存放的位置</p>
+              </div>
+              <button id="addAccountButton" class="mini-action" type="button">+ 添加</button>
+            </div>
+            <div id="accountList" class="asset-list"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="goalsHeading">
+            <div class="panel-heading">
+              <div>
+                <h3 id="goalsHeading">攒钱项目</h3>
+                <p>给一项目标关联一个账户</p>
+              </div>
+              <button id="addGoalButton" class="mini-action" type="button">+ 新建</button>
+            </div>
+            <div id="goalList" class="asset-list"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="transfersHeading">
+            <div class="panel-heading">
+              <div>
+                <h3 id="transfersHeading">资金流动</h3>
+                <p>账户之间的转入转出</p>
+              </div>
+              <button id="addTransferButton" class="mini-action" type="button">+ 记一笔</button>
+            </div>
+            <div id="transferList" class="asset-list"></div>
+          </section>
+        </div>
+      </section>
+
       <section id="statsPage" class="page" aria-labelledby="statsHeading" hidden>
         <div class="month-bar">
           <div class="month-switcher">
@@ -1489,6 +1769,10 @@
         <button class="nav-button is-active" type="button" data-page="ledger" aria-current="page">
           <span class="nav-icon" aria-hidden="true">≡</span>
           <span>账单</span>
+        </button>
+        <button class="nav-button" type="button" data-page="assets">
+          <span class="nav-icon" aria-hidden="true">◈</span>
+          <span>资产</span>
         </button>
         <button class="nav-button" type="button" data-page="stats">
           <span class="nav-icon" aria-hidden="true">◒</span>
@@ -1618,6 +1902,149 @@
     </div>
   </dialog>
 
+  <dialog id="accountDialog" class="sheet-dialog" aria-labelledby="accountDialogTitle">
+    <form id="accountForm" class="dialog-form" novalidate>
+      <div class="dialog-header">
+        <div>
+          <h2 id="accountDialogTitle">添加资金账户</h2>
+          <p id="accountDialogSubtitle">例如：应急备用金、理财</p>
+        </div>
+        <button id="accountCloseButton" class="close-button" type="button" aria-label="关闭账户窗口">×</button>
+      </div>
+      <div class="dialog-scroll">
+        <div class="form-field">
+          <label class="field-label" for="accountNameInput">
+            <span>账户名称</span>
+            <span class="field-hint">例如：应急备用金</span>
+          </label>
+          <input id="accountNameInput" class="input-shell" type="text" maxlength="40" autocomplete="off" placeholder="账户名称">
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="accountKindSelect">
+            <span>类型</span>
+            <span class="field-hint">决定图标</span>
+          </label>
+          <select id="accountKindSelect" class="input-shell">
+            <option value="daily">日常账户</option>
+            <option value="emergency">应急备用金</option>
+            <option value="invest">理财</option>
+            <option value="other">其他</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="accountBalanceInput">
+            <span>当前余额</span>
+            <span class="field-hint">可修改</span>
+          </label>
+          <input id="accountBalanceInput" class="input-shell" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00">
+        </div>
+        <p id="accountBalanceHint" class="form-hint-text"></p>
+        <p id="accountError" class="form-error" role="alert"></p>
+        <div class="form-actions">
+          <button id="accountCancelButton" class="secondary-button" type="button">取消</button>
+          <button class="primary-button" type="submit">保存</button>
+        </div>
+        <button id="accountDeleteButton" class="modal-delete" type="button" hidden>删除这个账户</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="goalDialog" class="sheet-dialog" aria-labelledby="goalDialogTitle">
+    <form id="goalForm" class="dialog-form" novalidate>
+      <div class="dialog-header">
+        <div>
+          <h2 id="goalDialogTitle">新建攒钱项目</h2>
+          <p id="goalDialogSubtitle">给目标一个名字和金额</p>
+        </div>
+        <button id="goalCloseButton" class="close-button" type="button" aria-label="关闭攒钱项目窗口">×</button>
+      </div>
+      <div class="dialog-scroll">
+        <div class="form-field">
+          <label class="field-label" for="goalNameInput">
+            <span>项目名称</span>
+            <span class="field-hint">例如：应急备用金</span>
+          </label>
+          <input id="goalNameInput" class="input-shell" type="text" maxlength="40" autocomplete="off" placeholder="项目名称">
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="goalTargetInput">
+            <span>目标金额</span>
+            <span class="field-hint">例如：10000.00</span>
+          </label>
+          <input id="goalTargetInput" class="input-shell" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00">
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="goalAccountSelect">
+            <span>关联账户</span>
+            <span class="field-hint">进度按账户余额计算</span>
+          </label>
+          <select id="goalAccountSelect" class="input-shell"></select>
+        </div>
+        <p id="goalError" class="form-error" role="alert"></p>
+        <div class="form-actions">
+          <button id="goalCancelButton" class="secondary-button" type="button">取消</button>
+          <button class="primary-button" type="submit">保存</button>
+        </div>
+        <button id="goalDeleteButton" class="modal-delete" type="button" hidden>删除这个攒钱项目</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="transferDialog" class="sheet-dialog" aria-labelledby="transferDialogTitle">
+    <form id="transferForm" class="dialog-form" novalidate>
+      <div class="dialog-header">
+        <div>
+          <h2 id="transferDialogTitle">记一笔资金流动</h2>
+          <p id="transferDialogSubtitle">账户之间转钱，不计入收支</p>
+        </div>
+        <button id="transferCloseButton" class="close-button" type="button" aria-label="关闭资金流动窗口">×</button>
+      </div>
+      <div class="dialog-scroll">
+        <div class="form-field">
+          <label class="field-label" for="transferFromSelect">
+            <span>从</span>
+            <span class="field-hint">转出账户</span>
+          </label>
+          <select id="transferFromSelect" class="input-shell"></select>
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="transferToSelect">
+            <span>到</span>
+            <span class="field-hint">转入账户</span>
+          </label>
+          <select id="transferToSelect" class="input-shell"></select>
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="transferAmountInput">
+            <span>金额</span>
+            <span class="field-hint">不计入收支</span>
+          </label>
+          <input id="transferAmountInput" class="input-shell" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00">
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="transferDateInput">
+            <span>日期</span>
+            <span class="field-hint">默认今天</span>
+          </label>
+          <input id="transferDateInput" class="input-shell" type="date">
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="transferNoteInput">
+            <span>备注</span>
+            <span class="field-hint">可不填</span>
+          </label>
+          <textarea id="transferNoteInput" class="input-shell" maxlength="200" rows="2" placeholder="例如：本月存应急金"></textarea>
+        </div>
+        <p id="transferError" class="form-error" role="alert"></p>
+        <div class="form-actions">
+          <button id="transferCancelButton" class="secondary-button" type="button">取消</button>
+          <button class="primary-button" type="submit">保存</button>
+        </div>
+        <button id="transferDeleteButton" class="modal-delete" type="button" hidden>删除这条流动记录</button>
+      </div>
+    </form>
+  </dialog>
+
   <input id="importFileInput" class="sr-only" type="file" accept=".json,application/json">
 
   <script>
@@ -1631,6 +2058,25 @@
       const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
       const MAX_NOTE_LENGTH = 200;
       const MAX_CATEGORY_LENGTH = 40;
+      const MAX_ACCOUNTS = 50;
+      const MAX_TRANSFERS = 20000;
+      const MAX_GOALS = 100;
+      const DEFAULT_ACCOUNT_CREATED_AT = 1700000000000;
+
+      const ACCOUNT_KINDS = {
+        daily: { label: "日常账户", icon: "💳" },
+        emergency: { label: "应急备用金", icon: "🛟" },
+        invest: { label: "理财", icon: "📈" },
+        other: { label: "其他", icon: "🏦" }
+      };
+
+      function createDefaultAccounts() {
+        return [
+          { id: "account-daily", name: "日常账户", kind: "daily", adjustCents: 0, createdAt: DEFAULT_ACCOUNT_CREATED_AT },
+          { id: "account-emergency", name: "应急备用金", kind: "emergency", adjustCents: 0, createdAt: DEFAULT_ACCOUNT_CREATED_AT },
+          { id: "account-invest", name: "理财", kind: "invest", adjustCents: 0, createdAt: DEFAULT_ACCOUNT_CREATED_AT }
+        ];
+      }
 
       const DEFAULT_CATEGORIES = {
         expense: ["餐饮", "交通", "购物", "居住", "娱乐", "医疗", "学习", "其他"],
@@ -1666,6 +2112,50 @@
         statsMonthLabel: document.getElementById("statsMonthLabel"),
         ledgerTodayButton: document.getElementById("ledgerTodayButton"),
         statsTodayButton: document.getElementById("statsTodayButton"),
+        assetsPage: document.getElementById("assetsPage"),
+        totalAssets: document.getElementById("totalAssets"),
+        accountList: document.getElementById("accountList"),
+        goalList: document.getElementById("goalList"),
+        transferList: document.getElementById("transferList"),
+        addAccountButton: document.getElementById("addAccountButton"),
+        addGoalButton: document.getElementById("addGoalButton"),
+        addTransferButton: document.getElementById("addTransferButton"),
+        accountDialog: document.getElementById("accountDialog"),
+        accountForm: document.getElementById("accountForm"),
+        accountDialogTitle: document.getElementById("accountDialogTitle"),
+        accountDialogSubtitle: document.getElementById("accountDialogSubtitle"),
+        accountCloseButton: document.getElementById("accountCloseButton"),
+        accountCancelButton: document.getElementById("accountCancelButton"),
+        accountDeleteButton: document.getElementById("accountDeleteButton"),
+        accountNameInput: document.getElementById("accountNameInput"),
+        accountKindSelect: document.getElementById("accountKindSelect"),
+        accountBalanceInput: document.getElementById("accountBalanceInput"),
+        accountBalanceHint: document.getElementById("accountBalanceHint"),
+        accountError: document.getElementById("accountError"),
+        goalDialog: document.getElementById("goalDialog"),
+        goalForm: document.getElementById("goalForm"),
+        goalDialogTitle: document.getElementById("goalDialogTitle"),
+        goalDialogSubtitle: document.getElementById("goalDialogSubtitle"),
+        goalCloseButton: document.getElementById("goalCloseButton"),
+        goalCancelButton: document.getElementById("goalCancelButton"),
+        goalDeleteButton: document.getElementById("goalDeleteButton"),
+        goalNameInput: document.getElementById("goalNameInput"),
+        goalTargetInput: document.getElementById("goalTargetInput"),
+        goalAccountSelect: document.getElementById("goalAccountSelect"),
+        goalError: document.getElementById("goalError"),
+        transferDialog: document.getElementById("transferDialog"),
+        transferForm: document.getElementById("transferForm"),
+        transferDialogTitle: document.getElementById("transferDialogTitle"),
+        transferDialogSubtitle: document.getElementById("transferDialogSubtitle"),
+        transferCloseButton: document.getElementById("transferCloseButton"),
+        transferCancelButton: document.getElementById("transferCancelButton"),
+        transferDeleteButton: document.getElementById("transferDeleteButton"),
+        transferFromSelect: document.getElementById("transferFromSelect"),
+        transferToSelect: document.getElementById("transferToSelect"),
+        transferAmountInput: document.getElementById("transferAmountInput"),
+        transferDateInput: document.getElementById("transferDateInput"),
+        transferNoteInput: document.getElementById("transferNoteInput"),
+        transferError: document.getElementById("transferError"),
         incomeSummary: document.getElementById("incomeSummary"),
         expenseSummary: document.getElementById("expenseSummary"),
         balanceSummary: document.getElementById("balanceSummary"),
@@ -1698,6 +2188,9 @@
         selectedMonth: getCurrentMonth(),
         activePage: "ledger",
         editingId: null,
+        editingAccountId: null,
+        editingGoalId: null,
+        editingTransferId: null,
         entryType: "expense",
         entryCategory: "餐饮",
         storageAvailable: true,
@@ -1714,7 +2207,10 @@
           categories: {
             expense: [...DEFAULT_CATEGORIES.expense],
             income: [...DEFAULT_CATEGORIES.income]
-          }
+          },
+          accounts: createDefaultAccounts(),
+          transfers: [],
+          goals: []
         };
       }
 
@@ -1807,6 +2303,35 @@
           return null;
         }
         return cents;
+      }
+
+      function parseSignedAmountToCents(rawValue) {
+        const normalized = String(rawValue).trim().replace(/[,\s]/g, "");
+        if (!normalized || normalized === "-" || normalized === "." || normalized === "-.") {
+          return null;
+        }
+        if (!/^-?(?:\d+|\d*\.\d{1,2})$/.test(normalized)) {
+          return null;
+        }
+        const negative = normalized.startsWith("-");
+        const unsigned = negative ? normalized.slice(1) : normalized;
+        if (!unsigned || unsigned === ".") {
+          return null;
+        }
+        const [wholePart, fractionPart = ""] = unsigned.split(".");
+        const whole = Number(wholePart || "0");
+        const fraction = Number(fractionPart.padEnd(2, "0"));
+        const cents = whole * 100 + fraction;
+        if (!Number.isSafeInteger(cents) || cents > MAX_AMOUNT_CENTS) {
+          return null;
+        }
+        return negative ? -cents : cents;
+      }
+
+      function formatEditableAmount(cents) {
+        const absolute = Math.abs(cents);
+        const text = (absolute / 100).toFixed(2);
+        return cents < 0 ? `-${text}` : text;
       }
 
       function getCategoryMeta(category) {
@@ -1916,10 +2441,182 @@
           };
         });
 
+        let accounts;
+        if (input.accounts === undefined) {
+          accounts = createDefaultAccounts();
+        } else {
+          if (!Array.isArray(input.accounts) || input.accounts.length === 0 || input.accounts.length > MAX_ACCOUNTS) {
+            throw new Error("资金账户格式不正确");
+          }
+          const accountIds = new Set();
+          accounts = input.accounts.map((account, index) => {
+            if (!isPlainObject(account)) {
+              throw new Error(`第 ${index + 1} 个资金账户格式不正确`);
+            }
+            if (typeof account.id !== "string" || !account.id.trim() || account.id.length > 128) {
+              throw new Error(`第 ${index + 1} 个资金账户缺少有效 ID`);
+            }
+            const id = account.id.trim();
+            if (accountIds.has(id)) {
+              throw new Error(`第 ${index + 1} 个资金账户 ID 重复`);
+            }
+            accountIds.add(id);
+            if (typeof account.name !== "string") {
+              throw new Error(`第 ${index + 1} 个资金账户名称不正确`);
+            }
+            const name = account.name.trim();
+            if (!name || name.length > MAX_CATEGORY_LENGTH) {
+              throw new Error(`第 ${index + 1} 个资金账户名称不正确`);
+            }
+            if (!Object.prototype.hasOwnProperty.call(ACCOUNT_KINDS, account.kind)) {
+              throw new Error(`第 ${index + 1} 个资金账户类型不正确`);
+            }
+            if (
+              !Number.isSafeInteger(account.adjustCents)
+              || Math.abs(account.adjustCents) > MAX_AMOUNT_CENTS
+            ) {
+              throw new Error(`第 ${index + 1} 个资金账户余额调整不正确`);
+            }
+            if (
+              typeof account.createdAt !== "number"
+              || !Number.isFinite(account.createdAt)
+              || account.createdAt <= 0
+            ) {
+              throw new Error(`第 ${index + 1} 个资金账户创建时间不正确`);
+            }
+            return {
+              id,
+              name,
+              kind: account.kind,
+              adjustCents: account.adjustCents,
+              createdAt: account.createdAt
+            };
+          });
+          const dailyCount = accounts.filter((account) => account.kind === "daily").length;
+          if (dailyCount !== 1) {
+            throw new Error("必须保留一个日常账户");
+          }
+        }
+        const accountIdSet = new Set(accounts.map((account) => account.id));
+
+        let transfers = [];
+        if (input.transfers !== undefined) {
+          if (!Array.isArray(input.transfers) || input.transfers.length > MAX_TRANSFERS) {
+            throw new Error("资金流动记录格式不正确");
+          }
+          const transferIds = new Set();
+          transfers = input.transfers.map((transfer, index) => {
+            if (!isPlainObject(transfer)) {
+              throw new Error(`第 ${index + 1} 条资金流动格式不正确`);
+            }
+            if (typeof transfer.id !== "string" || !transfer.id.trim() || transfer.id.length > 128) {
+              throw new Error(`第 ${index + 1} 条资金流动缺少有效 ID`);
+            }
+            const id = transfer.id.trim();
+            if (transferIds.has(id)) {
+              throw new Error(`第 ${index + 1} 条资金流动 ID 重复`);
+            }
+            transferIds.add(id);
+            if (typeof transfer.fromId !== "string" || !accountIdSet.has(transfer.fromId)) {
+              throw new Error(`第 ${index + 1} 条资金流动转出账户不正确`);
+            }
+            if (typeof transfer.toId !== "string" || !accountIdSet.has(transfer.toId)) {
+              throw new Error(`第 ${index + 1} 条资金流动转入账户不正确`);
+            }
+            if (transfer.fromId === transfer.toId) {
+              throw new Error(`第 ${index + 1} 条资金流动的转出和转入账户不能相同`);
+            }
+            if (
+              !Number.isSafeInteger(transfer.amountCents)
+              || transfer.amountCents <= 0
+              || transfer.amountCents > MAX_AMOUNT_CENTS
+            ) {
+              throw new Error(`第 ${index + 1} 条资金流动金额不正确`);
+            }
+            if (!isValidDateString(transfer.date)) {
+              throw new Error(`第 ${index + 1} 条资金流动日期不正确`);
+            }
+            if (typeof transfer.note !== "string" || transfer.note.length > MAX_NOTE_LENGTH) {
+              throw new Error(`第 ${index + 1} 条资金流动备注不正确`);
+            }
+            if (
+              typeof transfer.createdAt !== "number"
+              || !Number.isFinite(transfer.createdAt)
+              || transfer.createdAt <= 0
+            ) {
+              throw new Error(`第 ${index + 1} 条资金流动创建时间不正确`);
+            }
+            return {
+              id,
+              fromId: transfer.fromId,
+              toId: transfer.toId,
+              amountCents: transfer.amountCents,
+              date: transfer.date,
+              note: transfer.note.trim(),
+              createdAt: transfer.createdAt
+            };
+          });
+        }
+
+        let goals = [];
+        if (input.goals !== undefined) {
+          if (!Array.isArray(input.goals) || input.goals.length > MAX_GOALS) {
+            throw new Error("攒钱项目格式不正确");
+          }
+          const goalIds = new Set();
+          goals = input.goals.map((goal, index) => {
+            if (!isPlainObject(goal)) {
+              throw new Error(`第 ${index + 1} 个攒钱项目格式不正确`);
+            }
+            if (typeof goal.id !== "string" || !goal.id.trim() || goal.id.length > 128) {
+              throw new Error(`第 ${index + 1} 个攒钱项目缺少有效 ID`);
+            }
+            const id = goal.id.trim();
+            if (goalIds.has(id)) {
+              throw new Error(`第 ${index + 1} 个攒钱项目 ID 重复`);
+            }
+            goalIds.add(id);
+            if (typeof goal.name !== "string") {
+              throw new Error(`第 ${index + 1} 个攒钱项目名称不正确`);
+            }
+            const name = goal.name.trim();
+            if (!name || name.length > MAX_CATEGORY_LENGTH) {
+              throw new Error(`第 ${index + 1} 个攒钱项目名称不正确`);
+            }
+            if (
+              !Number.isSafeInteger(goal.targetCents)
+              || goal.targetCents <= 0
+              || goal.targetCents > MAX_AMOUNT_CENTS
+            ) {
+              throw new Error(`第 ${index + 1} 个攒钱项目目标金额不正确`);
+            }
+            if (typeof goal.accountId !== "string" || !accountIdSet.has(goal.accountId)) {
+              throw new Error(`第 ${index + 1} 个攒钱项目关联账户不正确`);
+            }
+            if (
+              typeof goal.createdAt !== "number"
+              || !Number.isFinite(goal.createdAt)
+              || goal.createdAt <= 0
+            ) {
+              throw new Error(`第 ${index + 1} 个攒钱项目创建时间不正确`);
+            }
+            return {
+              id,
+              name,
+              targetCents: goal.targetCents,
+              accountId: goal.accountId,
+              createdAt: goal.createdAt
+            };
+          });
+        }
+
         return {
           version: DATA_VERSION,
           records,
-          categories
+          categories,
+          accounts,
+          transfers,
+          goals
         };
       }
 
@@ -1995,15 +2692,194 @@
         };
       }
 
+      function buildCandidateData(patch = {}) {
+        return {
+          version: DATA_VERSION,
+          records: patch.records || state.data.records,
+          categories: patch.categories || state.data.categories,
+          accounts: patch.accounts || state.data.accounts,
+          transfers: patch.transfers || state.data.transfers,
+          goals: patch.goals || state.data.goals
+        };
+      }
+
+      function getAccountBalance(data, accountId, excludeTransferId = null) {
+        const account = data.accounts.find((entry) => entry.id === accountId);
+        if (!account) {
+          return 0;
+        }
+        let balance = account.adjustCents;
+        if (account.kind === "daily") {
+          for (const record of data.records) {
+            balance += record.type === "income" ? record.amountCents : -record.amountCents;
+          }
+        }
+        for (const transfer of data.transfers) {
+          if (transfer.id === excludeTransferId) {
+            continue;
+          }
+          if (transfer.fromId === accountId) {
+            balance -= transfer.amountCents;
+          }
+          if (transfer.toId === accountId) {
+            balance += transfer.amountCents;
+          }
+        }
+        return balance;
+      }
+
+      function getTotalAssets() {
+        return state.data.accounts.reduce(
+          (sum, account) => sum + getAccountBalance(state.data, account.id),
+          0
+        );
+      }
+
+      function createMiniEmpty(text) {
+        const empty = document.createElement("div");
+        empty.className = "mini-empty is-compact";
+        empty.textContent = text;
+        return empty;
+      }
+
+      function renderAssets() {
+        dom.totalAssets.textContent = formatCurrency(getTotalAssets());
+        const balances = new Map();
+        for (const account of state.data.accounts) {
+          balances.set(account.id, getAccountBalance(state.data, account.id));
+        }
+
+        dom.accountList.replaceChildren();
+        for (const account of state.data.accounts) {
+          const meta = ACCOUNT_KINDS[account.kind];
+          const balance = balances.get(account.id);
+          const row = document.createElement("button");
+          row.type = "button";
+          row.className = "asset-row";
+          row.dataset.accountId = account.id;
+          row.setAttribute("aria-label", `编辑资金账户 ${account.name}，余额 ${formatCurrency(balance)}`);
+          const icon = document.createElement("span");
+          icon.className = "category-icon";
+          icon.textContent = meta.icon;
+          icon.setAttribute("aria-hidden", "true");
+          const copy = document.createElement("span");
+          copy.className = "asset-copy";
+          const title = document.createElement("span");
+          title.className = "asset-row-title";
+          title.textContent = account.name;
+          const note = document.createElement("span");
+          note.className = "asset-row-note";
+          note.textContent = account.kind === "daily" ? `${meta.label} · 收支自动计入` : meta.label;
+          copy.append(title, note);
+          const amount = document.createElement("span");
+          amount.className = `asset-row-amount${balance < 0 ? " is-negative" : ""}`;
+          amount.textContent = formatCurrency(balance);
+          row.append(icon, copy, amount);
+          dom.accountList.append(row);
+        }
+
+        dom.goalList.replaceChildren();
+        if (state.data.goals.length === 0) {
+          dom.goalList.append(createMiniEmpty("还没有攒钱项目，点“+ 新建”设一个目标"));
+        } else {
+          for (const goal of state.data.goals) {
+            const account = state.data.accounts.find((entry) => entry.id === goal.accountId);
+            const balance = balances.get(goal.accountId) || 0;
+            const saved = Math.max(0, balance);
+            const percentage = Math.min(100, (saved / goal.targetCents) * 100);
+            const row = document.createElement("div");
+            row.className = "goal-row";
+            const main = document.createElement("button");
+            main.type = "button";
+            main.className = "goal-main";
+            main.dataset.goalId = goal.id;
+            main.setAttribute("aria-label", `编辑攒钱项目 ${goal.name}`);
+            const head = document.createElement("div");
+            head.className = "goal-head";
+            const name = document.createElement("span");
+            name.className = "goal-name";
+            name.textContent = goal.name;
+            const progressText = document.createElement("span");
+            progressText.className = "goal-progress-text";
+            progressText.textContent = balance >= goal.targetCents ? "已达成" : `${percentage.toFixed(0)}%`;
+            head.append(name, progressText);
+            const track = document.createElement("div");
+            track.className = "bar-track";
+            track.setAttribute("role", "img");
+            track.setAttribute(
+              "aria-label",
+              `${goal.name} 已攒 ${formatCurrency(saved)}，目标 ${formatCurrency(goal.targetCents)}`
+            );
+            const fill = document.createElement("div");
+            fill.className = "bar-fill";
+            fill.style.width = `${percentage}%`;
+            track.append(fill);
+            const meta = document.createElement("div");
+            meta.className = "goal-meta";
+            const accountLabel = document.createElement("span");
+            accountLabel.textContent = `关联：${account ? account.name : "已删除账户"}`;
+            const amounts = document.createElement("span");
+            amounts.textContent = `${formatCurrency(saved)} / ${formatCurrency(goal.targetCents)}`;
+            meta.append(accountLabel, amounts);
+            main.append(head, track, meta);
+            row.append(main);
+            dom.goalList.append(row);
+          }
+        }
+
+        dom.transferList.replaceChildren();
+        const sortedTransfers = state.data.transfers.slice().sort((a, b) => {
+          if (a.date !== b.date) {
+            return b.date.localeCompare(a.date);
+          }
+          return b.createdAt - a.createdAt;
+        });
+        if (sortedTransfers.length === 0) {
+          dom.transferList.append(createMiniEmpty("还没有资金流动记录，点“+ 记一笔”"));
+        } else {
+          for (const transfer of sortedTransfers.slice(0, 100)) {
+            const fromAccount = state.data.accounts.find((entry) => entry.id === transfer.fromId);
+            const toAccount = state.data.accounts.find((entry) => entry.id === transfer.toId);
+            const row = document.createElement("button");
+            row.type = "button";
+            row.className = "transfer-row";
+            row.dataset.transferId = transfer.id;
+            row.setAttribute(
+              "aria-label",
+              `编辑资金流动 ${fromAccount ? fromAccount.name : ""} 到 ${toAccount ? toAccount.name : ""}`
+            );
+            const copy = document.createElement("span");
+            copy.className = "transfer-copy";
+            const route = document.createElement("span");
+            route.className = "transfer-route";
+            route.textContent = `${fromAccount ? fromAccount.name : "?"} → ${toAccount ? toAccount.name : "?"}`;
+            const meta = document.createElement("span");
+            meta.className = "transfer-meta";
+            meta.textContent = `${transfer.date}${transfer.note ? ` · ${transfer.note}` : ""}`;
+            copy.append(route, meta);
+            const amount = document.createElement("span");
+            amount.className = "transfer-amount";
+            amount.textContent = formatCurrency(transfer.amountCents);
+            row.append(copy, amount);
+            dom.transferList.append(row);
+          }
+          if (sortedTransfers.length > 100) {
+            dom.transferList.append(createMiniEmpty(`仅显示最近 100 笔，共 ${sortedTransfers.length} 笔`));
+          }
+        }
+      }
+
       function renderAll() {
         const currentMonth = getCurrentMonth();
         dom.ledgerMonthLabel.textContent = formatMonthLabel(state.selectedMonth);
         dom.statsMonthLabel.textContent = formatMonthLabel(state.selectedMonth);
         dom.ledgerTodayButton.hidden = state.selectedMonth === currentMonth;
         dom.statsTodayButton.hidden = state.selectedMonth === currentMonth;
+        dom.addButton.hidden = state.activePage === "assets";
         renderLedger();
+        renderAssets();
         renderStats();
-        dom.settingsRecordCount.textContent = `本机已保存 ${state.data.records.length} 笔`;
+        dom.settingsRecordCount.textContent = `本机已保存 ${state.data.records.length} 笔 · ${state.data.transfers.length} 笔流动`;
         updateStorageStatus();
       }
 
@@ -2263,12 +3139,14 @@
       }
 
       function switchPage(page) {
-        if (page !== "ledger" && page !== "stats") {
+        if (page !== "ledger" && page !== "stats" && page !== "assets") {
           return;
         }
         state.activePage = page;
         dom.ledgerPage.hidden = page !== "ledger";
         dom.statsPage.hidden = page !== "stats";
+        dom.assetsPage.hidden = page !== "assets";
+        dom.addButton.hidden = page === "assets";
         document.querySelectorAll("[data-page]").forEach((button) => {
           const active = button.dataset.page === page;
           button.classList.toggle("is-active", active);
@@ -2312,7 +3190,11 @@
       }
 
       function setBodyModalState() {
-        const hasOpenDialog = dom.entryDialog.open || dom.settingsDialog.open;
+        const hasOpenDialog = dom.entryDialog.open
+          || dom.settingsDialog.open
+          || dom.accountDialog.open
+          || dom.goalDialog.open
+          || dom.transferDialog.open;
         document.body.classList.toggle("modal-open", hasOpenDialog);
       }
 
@@ -2469,6 +3351,360 @@
         return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
       }
 
+      function setFormError(element, message) {
+        element.textContent = message;
+        element.classList.toggle("is-visible", Boolean(message));
+      }
+
+      function fillAccountOptions(select, selectedId) {
+        select.replaceChildren();
+        for (const account of state.data.accounts) {
+          const option = document.createElement("option");
+          option.value = account.id;
+          option.textContent = account.name;
+          select.append(option);
+        }
+        if (selectedId && state.data.accounts.some((account) => account.id === selectedId)) {
+          select.value = selectedId;
+        }
+      }
+
+      function openAccountDialog(accountId = null) {
+        const account = accountId
+          ? state.data.accounts.find((entry) => entry.id === accountId)
+          : null;
+        if (accountId && !account) {
+          showToast("找不到这个资金账户", { type: "error" });
+          return;
+        }
+        state.editingAccountId = account ? account.id : null;
+        dom.accountForm.reset();
+        dom.accountDialogTitle.textContent = account ? "编辑资金账户" : "添加资金账户";
+        dom.accountDialogSubtitle.textContent = account
+          ? "修改名称或把余额调整为新金额"
+          : "例如：应急备用金、理财";
+        dom.accountNameInput.value = account ? account.name : "";
+        dom.accountKindSelect.value = account ? account.kind : "other";
+        dom.accountKindSelect.disabled = Boolean(account);
+        dom.accountBalanceInput.value = account
+          ? formatEditableAmount(getAccountBalance(state.data, account.id))
+          : "";
+        dom.accountBalanceHint.textContent = account
+          ? "填入当前实际余额，与账面差额会自动调整"
+          : "可留空，余额默认 ¥0.00";
+        dom.accountDeleteButton.hidden = !account || account.kind === "daily";
+        setFormError(dom.accountError, "");
+        showDialog(dom.accountDialog);
+        window.setTimeout(() => dom.accountNameInput.focus(), 80);
+      }
+
+      function saveAccount(event) {
+        event.preventDefault();
+        setFormError(dom.accountError, "");
+        const name = dom.accountNameInput.value.trim();
+        if (!name) {
+          setFormError(dom.accountError, "请输入账户名称");
+          return;
+        }
+        if (name.length > MAX_CATEGORY_LENGTH) {
+          setFormError(dom.accountError, `账户名称不能超过 ${MAX_CATEGORY_LENGTH} 个字`);
+          return;
+        }
+        const existing = state.editingAccountId
+          ? state.data.accounts.find((entry) => entry.id === state.editingAccountId)
+          : null;
+        if (state.data.accounts.some((entry) => entry.id !== state.editingAccountId && entry.name.trim() === name)) {
+          setFormError(dom.accountError, "已有同名账户");
+          return;
+        }
+        if (!existing && state.data.accounts.length >= MAX_ACCOUNTS) {
+          setFormError(dom.accountError, `最多添加 ${MAX_ACCOUNTS} 个资金账户`);
+          return;
+        }
+
+        const balanceText = dom.accountBalanceInput.value.trim();
+        let adjustCents = existing ? existing.adjustCents : 0;
+        if (balanceText) {
+          const parsed = parseSignedAmountToCents(balanceText);
+          if (parsed === null) {
+            setFormError(dom.accountError, "请输入有效余额，最多两位小数");
+            return;
+          }
+          const current = existing ? getAccountBalance(state.data, existing.id) : 0;
+          adjustCents = adjustCents + (parsed - current);
+        }
+        const kind = existing ? existing.kind : dom.accountKindSelect.value;
+        if (!Object.prototype.hasOwnProperty.call(ACCOUNT_KINDS, kind)) {
+          setFormError(dom.accountError, "请选择账户类型");
+          return;
+        }
+        const account = {
+          id: existing ? existing.id : createId(),
+          name,
+          kind,
+          adjustCents,
+          createdAt: existing ? existing.createdAt : Date.now()
+        };
+        const accounts = existing
+          ? state.data.accounts.map((entry) => (entry.id === existing.id ? account : entry))
+          : [...state.data.accounts, account];
+        try {
+          commitData(buildCandidateData({ accounts }));
+        } catch (error) {
+          setFormError(dom.accountError, error.message);
+          return;
+        }
+        closeDialog(dom.accountDialog);
+        showToast(existing ? "账户已更新" : "账户已添加");
+      }
+
+      function deleteAccount() {
+        const account = state.data.accounts.find((entry) => entry.id === state.editingAccountId);
+        if (!account) {
+          return;
+        }
+        if (account.kind === "daily") {
+          setFormError(dom.accountError, "日常账户用于记录收支，不能删除");
+          return;
+        }
+        if (state.data.transfers.some((transfer) => transfer.fromId === account.id || transfer.toId === account.id)) {
+          setFormError(dom.accountError, "该账户有资金流动记录，请先删除相关记录");
+          return;
+        }
+        if (state.data.goals.some((goal) => goal.accountId === account.id)) {
+          setFormError(dom.accountError, "该账户被攒钱项目关联，请先删除或修改相关项目");
+          return;
+        }
+        if (!window.confirm(`确定删除账户“${account.name}”吗？`)) {
+          return;
+        }
+        try {
+          commitData(buildCandidateData({
+            accounts: state.data.accounts.filter((entry) => entry.id !== account.id)
+          }));
+        } catch (error) {
+          setFormError(dom.accountError, error.message);
+          return;
+        }
+        closeDialog(dom.accountDialog);
+        showToast("账户已删除");
+      }
+
+      function openGoalDialog(goalId = null) {
+        const goal = goalId
+          ? state.data.goals.find((entry) => entry.id === goalId)
+          : null;
+        if (goalId && !goal) {
+          showToast("找不到这个攒钱项目", { type: "error" });
+          return;
+        }
+        state.editingGoalId = goal ? goal.id : null;
+        dom.goalForm.reset();
+        dom.goalDialogTitle.textContent = goal ? "编辑攒钱项目" : "新建攒钱项目";
+        dom.goalDialogSubtitle.textContent = goal ? "修改名称、金额或关联账户" : "给目标一个名字和金额";
+        dom.goalNameInput.value = goal ? goal.name : "";
+        dom.goalTargetInput.value = goal ? formatEditableAmount(goal.targetCents) : "";
+        fillAccountOptions(dom.goalAccountSelect, goal ? goal.accountId : state.data.accounts[0]?.id);
+        dom.goalDeleteButton.hidden = !goal;
+        setFormError(dom.goalError, "");
+        showDialog(dom.goalDialog);
+        window.setTimeout(() => dom.goalNameInput.focus(), 80);
+      }
+
+      function saveGoal(event) {
+        event.preventDefault();
+        setFormError(dom.goalError, "");
+        const name = dom.goalNameInput.value.trim();
+        if (!name) {
+          setFormError(dom.goalError, "请输入项目名称");
+          return;
+        }
+        if (name.length > MAX_CATEGORY_LENGTH) {
+          setFormError(dom.goalError, `项目名称不能超过 ${MAX_CATEGORY_LENGTH} 个字`);
+          return;
+        }
+        if (state.data.goals.some((entry) => entry.name.trim() === name && entry.id !== state.editingGoalId)) {
+          setFormError(dom.goalError, "已有同名攒钱项目");
+          return;
+        }
+        const targetCents = parseAmountToCents(dom.goalTargetInput.value);
+        if (targetCents === null) {
+          setFormError(
+            dom.goalError,
+            `请输入 0.01 至 ${formatCurrency(MAX_AMOUNT_CENTS)} 之间的目标金额，最多两位小数`
+          );
+          return;
+        }
+        const accountId = dom.goalAccountSelect.value;
+        if (!state.data.accounts.some((entry) => entry.id === accountId)) {
+          setFormError(dom.goalError, "请选择关联账户");
+          return;
+        }
+        const existing = state.editingGoalId
+          ? state.data.goals.find((entry) => entry.id === state.editingGoalId)
+          : null;
+        if (!existing && state.data.goals.length >= MAX_GOALS) {
+          setFormError(dom.goalError, `最多添加 ${MAX_GOALS} 个攒钱项目`);
+          return;
+        }
+        const goal = {
+          id: existing ? existing.id : createId(),
+          name,
+          targetCents,
+          accountId,
+          createdAt: existing ? existing.createdAt : Date.now()
+        };
+        const goals = existing
+          ? state.data.goals.map((entry) => (entry.id === existing.id ? goal : entry))
+          : [...state.data.goals, goal];
+        try {
+          commitData(buildCandidateData({ goals }));
+        } catch (error) {
+          setFormError(dom.goalError, error.message);
+          return;
+        }
+        closeDialog(dom.goalDialog);
+        showToast(existing ? "攒钱项目已更新" : "攒钱项目已创建");
+      }
+
+      function deleteGoal() {
+        const goal = state.data.goals.find((entry) => entry.id === state.editingGoalId);
+        if (!goal) {
+          return;
+        }
+        if (!window.confirm(`确定删除攒钱项目“${goal.name}”吗？`)) {
+          return;
+        }
+        try {
+          commitData(buildCandidateData({
+            goals: state.data.goals.filter((entry) => entry.id !== goal.id)
+          }));
+        } catch (error) {
+          setFormError(dom.goalError, error.message);
+          return;
+        }
+        closeDialog(dom.goalDialog);
+        showToast("攒钱项目已删除");
+      }
+
+      function openTransferDialog(transferId = null) {
+        const transfer = transferId
+          ? state.data.transfers.find((entry) => entry.id === transferId)
+          : null;
+        if (transferId && !transfer) {
+          showToast("找不到这条资金流动", { type: "error" });
+          return;
+        }
+        state.editingTransferId = transfer ? transfer.id : null;
+        dom.transferForm.reset();
+        dom.transferDialogTitle.textContent = transfer ? "编辑资金流动" : "记一笔资金流动";
+        dom.transferDialogSubtitle.textContent = "账户之间转钱，不计入收支";
+        const accounts = state.data.accounts;
+        const defaultFrom = accounts[0]?.id || "";
+        const defaultTo = accounts.find((entry) => entry.id !== defaultFrom)?.id || defaultFrom;
+        fillAccountOptions(dom.transferFromSelect, transfer ? transfer.fromId : defaultFrom);
+        fillAccountOptions(dom.transferToSelect, transfer ? transfer.toId : defaultTo);
+        dom.transferAmountInput.value = transfer ? formatEditableAmount(transfer.amountCents) : "";
+        dom.transferDateInput.value = transfer ? transfer.date : getLocalDateString();
+        dom.transferNoteInput.value = transfer ? transfer.note : "";
+        dom.transferDeleteButton.hidden = !transfer;
+        setFormError(dom.transferError, "");
+        showDialog(dom.transferDialog);
+        window.setTimeout(() => dom.transferAmountInput.focus(), 80);
+      }
+
+      function saveTransfer(event) {
+        event.preventDefault();
+        setFormError(dom.transferError, "");
+        const fromId = dom.transferFromSelect.value;
+        const toId = dom.transferToSelect.value;
+        if (!state.data.accounts.some((entry) => entry.id === fromId)) {
+          setFormError(dom.transferError, "请选择转出账户");
+          return;
+        }
+        if (!state.data.accounts.some((entry) => entry.id === toId)) {
+          setFormError(dom.transferError, "请选择转入账户");
+          return;
+        }
+        if (fromId === toId) {
+          setFormError(dom.transferError, "转出和转入不能是同一个账户");
+          return;
+        }
+        const amountCents = parseAmountToCents(dom.transferAmountInput.value);
+        if (amountCents === null) {
+          setFormError(
+            dom.transferError,
+            `请输入 0.01 至 ${formatCurrency(MAX_AMOUNT_CENTS)} 之间的金额，最多两位小数`
+          );
+          return;
+        }
+        const date = dom.transferDateInput.value;
+        if (!isValidDateString(date)) {
+          setFormError(dom.transferError, "请选择有效日期");
+          return;
+        }
+        const note = dom.transferNoteInput.value.trim();
+        if (note.length > MAX_NOTE_LENGTH) {
+          setFormError(dom.transferError, `备注不能超过 ${MAX_NOTE_LENGTH} 个字`);
+          return;
+        }
+        const existing = state.editingTransferId
+          ? state.data.transfers.find((entry) => entry.id === state.editingTransferId)
+          : null;
+        if (!existing && state.data.transfers.length >= MAX_TRANSFERS) {
+          setFormError(dom.transferError, `最多保存 ${MAX_TRANSFERS} 笔资金流动`);
+          return;
+        }
+        const balance = getAccountBalance(state.data, fromId, existing ? existing.id : null);
+        if (amountCents > balance) {
+          setFormError(
+            dom.transferError,
+            `转出账户余额不足，当前可用 ${formatCurrency(Math.max(0, balance))}`
+          );
+          return;
+        }
+        const transfer = {
+          id: existing ? existing.id : createId(),
+          fromId,
+          toId,
+          amountCents,
+          date,
+          note,
+          createdAt: existing ? existing.createdAt : Date.now()
+        };
+        const transfers = existing
+          ? state.data.transfers.map((entry) => (entry.id === existing.id ? transfer : entry))
+          : [...state.data.transfers, transfer];
+        try {
+          commitData(buildCandidateData({ transfers }));
+        } catch (error) {
+          setFormError(dom.transferError, error.message);
+          return;
+        }
+        closeDialog(dom.transferDialog);
+        showToast(existing ? "资金流动已更新" : "资金流动已记录");
+      }
+
+      function deleteTransfer() {
+        const transfer = state.data.transfers.find((entry) => entry.id === state.editingTransferId);
+        if (!transfer) {
+          return;
+        }
+        if (!window.confirm("确定删除这条资金流动吗？删除后两个账户余额会恢复。")) {
+          return;
+        }
+        try {
+          commitData(buildCandidateData({
+            transfers: state.data.transfers.filter((entry) => entry.id !== transfer.id)
+          }));
+        } catch (error) {
+          setFormError(dom.transferError, error.message);
+          return;
+        }
+        closeDialog(dom.transferDialog);
+        showToast("资金流动已删除");
+      }
+
       function saveEntry(event) {
         event.preventDefault();
         setEntryError("");
@@ -2481,11 +3717,7 @@
         const record = result.record;
         const records = state.data.records.filter((entry) => entry.id !== state.editingId);
         records.push(record);
-        const candidate = {
-          version: DATA_VERSION,
-          records,
-          categories: state.data.categories
-        };
+        const candidate = buildCandidateData({ records });
 
         try {
           commitData(candidate);
@@ -2512,11 +3744,9 @@
           return;
         }
         const previousData = state.data;
-        const candidate = {
-          version: DATA_VERSION,
-          records: state.data.records.filter((entry) => entry.id !== recordId),
-          categories: state.data.categories
-        };
+        const candidate = buildCandidateData({
+          records: state.data.records.filter((entry) => entry.id !== recordId)
+        });
         try {
           commitData(candidate);
         } catch (error) {
@@ -2545,7 +3775,7 @@
 
       function openSettings() {
         dom.settingsStatus.textContent = "";
-        dom.settingsRecordCount.textContent = `本机已保存 ${state.data.records.length} 笔`;
+        dom.settingsRecordCount.textContent = `本机已保存 ${state.data.records.length} 笔 · ${state.data.transfers.length} 笔流动`;
         showDialog(dom.settingsDialog);
       }
 
@@ -2567,7 +3797,10 @@
           version: DATA_VERSION,
           exportedAt: new Date().toISOString(),
           records: state.data.records,
-          categories: state.data.categories
+          categories: state.data.categories,
+          accounts: state.data.accounts,
+          transfers: state.data.transfers,
+          goals: state.data.goals
         };
         downloadFile(
           JSON.stringify(payload, null, 2),
@@ -2651,7 +3884,7 @@
       }
 
       function clearAllData() {
-        if (!window.confirm("确定清空全部账单吗？此操作无法恢复。")) {
+        if (!window.confirm("确定清空全部账单、资金流动和账户记录吗？此操作无法恢复。")) {
           return;
         }
         try {
@@ -2727,6 +3960,40 @@
         });
         dom.amountInput.addEventListener("input", () => setEntryError(""));
 
+        dom.addAccountButton.addEventListener("click", () => openAccountDialog());
+        dom.addGoalButton.addEventListener("click", () => openGoalDialog());
+        dom.addTransferButton.addEventListener("click", () => openTransferDialog());
+        dom.accountList.addEventListener("click", (event) => {
+          const row = event.target.closest("[data-account-id]");
+          if (row) {
+            openAccountDialog(row.dataset.accountId);
+          }
+        });
+        dom.goalList.addEventListener("click", (event) => {
+          const row = event.target.closest("[data-goal-id]");
+          if (row) {
+            openGoalDialog(row.dataset.goalId);
+          }
+        });
+        dom.transferList.addEventListener("click", (event) => {
+          const row = event.target.closest("[data-transfer-id]");
+          if (row) {
+            openTransferDialog(row.dataset.transferId);
+          }
+        });
+        dom.accountForm.addEventListener("submit", saveAccount);
+        dom.goalForm.addEventListener("submit", saveGoal);
+        dom.transferForm.addEventListener("submit", saveTransfer);
+        dom.accountCloseButton.addEventListener("click", () => closeDialog(dom.accountDialog));
+        dom.accountCancelButton.addEventListener("click", () => closeDialog(dom.accountDialog));
+        dom.accountDeleteButton.addEventListener("click", deleteAccount);
+        dom.goalCloseButton.addEventListener("click", () => closeDialog(dom.goalDialog));
+        dom.goalCancelButton.addEventListener("click", () => closeDialog(dom.goalDialog));
+        dom.goalDeleteButton.addEventListener("click", deleteGoal);
+        dom.transferCloseButton.addEventListener("click", () => closeDialog(dom.transferDialog));
+        dom.transferCancelButton.addEventListener("click", () => closeDialog(dom.transferDialog));
+        dom.transferDeleteButton.addEventListener("click", deleteTransfer);
+
         dom.recordsList.addEventListener("click", (event) => {
           const actionButton = event.target.closest("[data-record-action]");
           if (!actionButton) {
@@ -2778,7 +4045,7 @@
           }
         });
 
-        [dom.entryDialog, dom.settingsDialog].forEach((dialog) => {
+        [dom.entryDialog, dom.settingsDialog, dom.accountDialog, dom.goalDialog, dom.transferDialog].forEach((dialog) => {
           dialog.addEventListener("click", (event) => {
             if (event.target === dialog) {
               closeDialog(dialog);
