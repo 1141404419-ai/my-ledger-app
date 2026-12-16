@@ -109,7 +109,8 @@
 
     .app-shell {
       position: relative;
-      width: min(100%, var(--app-width));
+      width: 100%;
+      max-width: var(--app-width);
       min-height: 100vh;
       min-height: 100dvh;
       margin: 0 auto;
@@ -245,6 +246,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      min-width: 0;
       margin-bottom: 16px;
     }
 
@@ -252,6 +254,7 @@
       display: flex;
       align-items: center;
       gap: 5px;
+      min-width: 0;
     }
 
     .month-button {
@@ -288,6 +291,7 @@
     }
 
     .today-button {
+      flex: 0 0 auto;
       min-height: 34px;
       padding: 0 12px;
       color: var(--green-dark);
@@ -296,6 +300,7 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
+      white-space: nowrap;
       cursor: pointer;
     }
 
@@ -303,6 +308,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
+      min-width: 0;
       margin-bottom: 24px;
     }
 
@@ -361,7 +367,13 @@
       align-items: end;
       justify-content: space-between;
       gap: 12px;
+      min-width: 0;
       margin: 0 2px 12px;
+    }
+
+    .section-heading > div,
+    .panel-heading > div {
+      min-width: 0;
     }
 
     .section-heading h2 {
@@ -380,6 +392,7 @@
 
     .date-group {
       overflow: hidden;
+      min-width: 0;
       margin-bottom: 12px;
       background: var(--surface);
       border: 1px solid rgba(220, 222, 212, 0.88);
@@ -576,10 +589,13 @@
 
     .stats-stack {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
+      min-width: 0;
     }
 
     .panel {
+      min-width: 0;
       padding: 18px 16px;
       background: var(--surface);
       border: 1px solid rgba(220, 222, 212, 0.88);
@@ -592,6 +608,7 @@
       align-items: start;
       justify-content: space-between;
       gap: 16px;
+      min-width: 0;
       margin-bottom: 18px;
     }
 
@@ -763,7 +780,8 @@
       z-index: 30;
       right: 50%;
       bottom: 0;
-      width: min(100%, var(--app-width));
+      width: 100%;
+      max-width: var(--app-width);
       padding: 14px 16px calc(10px + env(safe-area-inset-bottom));
       pointer-events: none;
       transform: translateX(50%);
@@ -860,7 +878,8 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      width: min(calc(100% - 40px), 430px);
+      width: calc(100% - 40px);
+      max-width: 430px;
       min-height: 50px;
       padding: 12px 14px 12px 16px;
       color: #fff;
@@ -916,7 +935,8 @@
     }
 
     .sheet-dialog {
-      width: min(100% - 20px, 468px);
+      width: calc(100% - 20px);
+      max-width: 468px;
       max-height: min(92dvh, 820px);
       margin: auto auto 10px;
       overflow: hidden;
@@ -1321,7 +1341,9 @@
 
     .assets-stack {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
+      min-width: 0;
     }
 
     .asset-total-panel {
@@ -1375,6 +1397,8 @@
 
     .asset-list {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-width: 0;
     }
 
     .asset-row {
@@ -1445,6 +1469,7 @@
     .goal-main {
       display: block;
       width: 100%;
+      min-width: 0;
       padding: 0;
       text-align: left;
       background: transparent;
@@ -1458,6 +1483,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      min-width: 0;
     }
 
     .goal-head {
@@ -1465,6 +1491,8 @@
     }
 
     .goal-name {
+      flex: 1;
+      min-width: 0;
       overflow: hidden;
       font-size: 14px;
       font-weight: 700;
@@ -1510,6 +1538,7 @@
     }
 
     .transfer-copy {
+      flex: 1;
       min-width: 0;
     }
 
@@ -1551,7 +1580,9 @@
 
     .cycle-stack {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
+      min-width: 0;
     }
 
     .cycle-title {
@@ -1571,8 +1602,7 @@
     }
 
     .cycle-title-button::after {
-      content: "✎";
-      margin-left: 4px;
+      content: "\00a0✎";
       color: var(--ink-faint);
       font-size: 11px;
       font-weight: 400;
@@ -1615,9 +1645,57 @@
     }
 
     @media (max-width: 370px) {
+      .app-header {
+        gap: 10px;
+        padding-right: 14px;
+        padding-left: 14px;
+      }
+
       main {
         padding-right: 12px;
         padding-left: 12px;
+      }
+
+      .bottom-shell {
+        padding-right: 10px;
+        padding-left: 10px;
+      }
+
+      .nav-button {
+        gap: 4px;
+        font-size: 12px;
+      }
+
+      .nav-icon {
+        width: 22px;
+        height: 22px;
+        font-size: 15px;
+      }
+
+      .month-bar {
+        gap: 6px;
+      }
+
+      .month-switcher {
+        gap: 2px;
+      }
+
+      .month-button {
+        width: 32px;
+        height: 34px;
+      }
+
+      .cycle-title {
+        font-size: 11px;
+      }
+
+      .cycle-title-button {
+        padding: 6px 2px;
+      }
+
+      .today-button {
+        padding: 0 8px;
+        font-size: 11px;
       }
 
       .summary-grid {
